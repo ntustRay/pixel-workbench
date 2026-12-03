@@ -27,6 +27,7 @@ export function EditControls({
         <label className="select-field">
           裁切比例
           <select
+            className="mc-field"
             aria-label="裁切比例"
             value={s.cropRatio}
             onChange={(event) => {
@@ -68,6 +69,7 @@ export function EditControls({
           <div className="segments">
             {ROTATIONS.map((rotation) => (
               <button
+                className="mc-button"
                 key={rotation}
                 aria-pressed={s.rotation === rotation}
                 onClick={() => onChange({ rotation })}
@@ -79,6 +81,7 @@ export function EditControls({
         </fieldset>
         <label className="check-field">
           <input
+            className="mc-checkbox"
             type="checkbox"
             checked={s.flipHorizontal}
             onChange={(event) =>
@@ -89,6 +92,7 @@ export function EditControls({
         </label>
         <label className="check-field">
           <input
+            className="mc-checkbox"
             type="checkbox"
             checked={s.flipVertical}
             onChange={(event) =>
@@ -123,6 +127,7 @@ export function EditControls({
         />
         <label className="check-field">
           <input
+            className="mc-checkbox"
             type="checkbox"
             checked={s.grayscale}
             onChange={(event) => onChange({ grayscale: event.target.checked })}
@@ -149,6 +154,7 @@ export function EditControls({
         <label className="text-field">
           浮水印文字
           <input
+            className="mc-field"
             type="text"
             aria-label="浮水印文字"
             maxLength={80}
@@ -162,6 +168,7 @@ export function EditControls({
         <label className="select-field">
           文字位置
           <select
+            className="mc-field"
             aria-label="文字位置"
             value={s.watermarkPosition}
             onChange={(event) => {

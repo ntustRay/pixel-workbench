@@ -28,6 +28,7 @@ export function Range({
         </output>
       </span>
       <input
+        className="mc-range"
         id={id}
         aria-label={label}
         type="range"

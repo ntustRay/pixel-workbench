@@ -360,7 +360,7 @@ export function App() {
                 aria-label={item.label}
                 title={item.label}
                 aria-pressed={settings.tool === item.id}
-                className={`tool-button ${settings.tool === item.id ? "active" : ""}`}
+                className={`mc-button tool-button ${settings.tool === item.id ? "active" : ""}`}
                 onClick={() => updateSettings({ tool: item.id })}
                 disabled={busy}
               >
@@ -421,6 +421,7 @@ export function App() {
                   {currentPreview && (
                     <>
                       <button
+                        className="mc-button"
                         aria-pressed={original}
                         onClick={() => {
                           setOriginal(!original);
@@ -430,6 +431,7 @@ export function App() {
                         原圖
                       </button>
                       <button
+                        className="mc-button"
                         aria-pressed={compare}
                         onClick={() => {
                           setCompare(!compare);
@@ -441,7 +443,7 @@ export function App() {
                     </>
                   )}
                   <button
-                    className="icon-button"
+                    className="mc-button icon-button"
                     aria-label="新增圖片"
                     onClick={() => input.current?.click()}
                     disabled={busy}
@@ -520,7 +522,7 @@ export function App() {
                     <h2>加入要處理的圖片</h2>
                     <p>拖曳、選取，或按 Ctrl／⌘ + V 貼上圖片</p>
                     <button
-                      className="primary-button"
+                      className="mc-button primary-button"
                       onClick={() => input.current?.click()}
                       disabled={busy}
                     >
@@ -531,7 +533,7 @@ export function App() {
                       JPG、PNG、WebP · 每張最多 30 MB
                     </span>
                     <button
-                      className="demo-button"
+                      className="mc-button demo-button"
                       onClick={() => void loadDemo()}
                       disabled={busy}
                     >
@@ -552,7 +554,7 @@ export function App() {
                     </strong>
                     <span>{status}</span>
                     {working !== "importing" && (
-                      <button onClick={cancel}>取消處理</button>
+                      <button className="mc-button" onClick={cancel}>取消處理</button>
                     )}
                   </div>
                 )}
@@ -579,7 +581,7 @@ export function App() {
                 <div className="continue-edit">
                   <span>將結果加入清單，繼續套用其他工具。原圖會保留。</span>
                   <button
-                    className="secondary-button"
+                    className="mc-button secondary-button"
                     disabled={busy || !upToDate}
                     onClick={() => void continueEditing()}
                   >
@@ -611,7 +613,7 @@ export function App() {
             <div className="error-banner" role="alert">
               <span>{error}</span>
               <button
-                className="icon-button"
+                className="mc-button icon-button"
                 aria-label="關閉錯誤訊息"
                 onClick={() => setError("")}
               >
@@ -650,7 +652,7 @@ export function App() {
                 </span>
               </h2>
               <button
-                className="batch-button"
+                className="mc-button batch-button"
                 onClick={() => void exportBatch()}
                 disabled={!sources.length || busy}
               >
@@ -666,7 +668,7 @@ export function App() {
                     className={`thumbnail ${item.id === selected ? "selected" : ""}`}
                   >
                     <button
-                      className="thumbnail-select"
+                      className="mc-button thumbnail-select"
                       aria-label={`選取 ${item.file.name}`}
                       aria-pressed={item.id === selected}
                       onClick={() => {
@@ -681,7 +683,7 @@ export function App() {
                       {item.id === selected && <Check size={13} />}
                     </button>
                     <button
-                      className="remove-image"
+                      className="mc-button remove-image"
                       aria-label={`移除 ${item.file.name}`}
                       onClick={() => removeSource(item.id)}
                       disabled={busy}
@@ -691,7 +693,7 @@ export function App() {
                   </div>
                 ))}
                 <button
-                  className="add-thumbnail"
+                  className="mc-button add-thumbnail"
                   aria-label="加入更多圖片"
                   onClick={() => input.current?.click()}
                   disabled={busy || sources.length >= MAX_FILES}
@@ -703,7 +705,7 @@ export function App() {
             ) : (
               <div className="tray-empty">
                 <span>最多加入 20 張圖片，套用相同設定後下載 ZIP。</span>
-                <button onClick={() => input.current?.click()} disabled={busy}>
+                <button className="mc-button" onClick={() => input.current?.click()} disabled={busy}>
                   <Plus size={15} />
                   加入圖片
                 </button>

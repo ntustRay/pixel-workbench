@@ -58,7 +58,7 @@ export function Controls({
           {titles[s.tool]}
         </h2>
         <button
-          className="icon-button"
+          className="mc-button icon-button"
           aria-label="重設設定"
           title="重設設定"
           onClick={onReset}
@@ -82,6 +82,7 @@ export function Controls({
                   ] as const
                 ).map(([value, label]) => (
                   <button
+                    className="mc-button"
                     key={value}
                     aria-pressed={s.backgroundMode === value}
                     onClick={() => onChange({ backgroundMode: value })}
@@ -98,7 +99,7 @@ export function Controls({
                   {COLORS.map((color) => (
                     <button
                       key={color}
-                      className={s.backgroundColor === color ? "selected" : ""}
+                      className={`mc-button ${s.backgroundColor === color ? "selected" : ""}`}
                       aria-label={`選擇底色 ${color}`}
                       style={{ backgroundColor: color }}
                       onClick={() => onChange({ backgroundColor: color })}
@@ -138,6 +139,7 @@ export function Controls({
           <>
             <label className="check-field">
               <input
+                className="mc-checkbox"
                 type="checkbox"
                 checked={s.usePortraitMask}
                 onChange={(event) =>
@@ -202,6 +204,7 @@ export function Controls({
               <div className="segments">
                 {(["1:1", "4:5", "3:4"] as const).map((ratio) => (
                   <button
+                    className="mc-button"
                     key={ratio}
                     aria-pressed={s.avatarRatio === ratio}
                     onClick={() => onChange({ avatarRatio: ratio })}
@@ -231,6 +234,7 @@ export function Controls({
         <label className="select-field">
           圖片格式
           <select
+            className="mc-field"
             aria-label="圖片格式"
             value={s.format}
             onChange={(event) =>
@@ -255,6 +259,7 @@ export function Controls({
         <label className="select-field">
           最長邊上限
           <select
+            className="mc-field"
             aria-label="最長邊上限"
             value={s.maxEdge}
             onChange={(event) =>
@@ -274,7 +279,7 @@ export function Controls({
       </fieldset>
       <div className="control-actions">
         <button
-          className="primary-button"
+          className="mc-button primary-button"
           onClick={onProcess}
           disabled={busy || !canProcess}
         >
@@ -286,7 +291,7 @@ export function Controls({
           {busy ? "處理中…" : "套用處理"}
         </button>
         <button
-          className="secondary-button"
+          className="mc-button secondary-button"
           onClick={onDownload}
           disabled={busy || !canDownload}
         >

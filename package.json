@@ -17,6 +17,7 @@
     "postinstall": "node scripts/prepare-assets.mjs"
   },
   "dependencies": {
+    "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00",
     "@mediapipe/tasks-vision": "0.10.32",
     "fflate": "0.8.3",
     "lucide-react": "^0.468.0",
