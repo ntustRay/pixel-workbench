@@ -11,3 +11,7 @@
 - 使用 Node.js 24。執行 `npm ci` 安裝依賴和準備模型，再以 `npm run dev` 開啟。
 - 跑 `npm test` 和 `npm run build`。改動檔案輸入、Worker、畫布或 AI 工具時，另跑 `npm run test:e2e`，檢查單張及批次輸出。
 - 修改處理流程時，核對取消、錯誤恢復、透明度與接續編輯。詳見 [架構文件](docs/architecture.md)。
+
+## 專案導覽
+
+從[架構與資料流](agents/architecture/README.md)找修改入口。[project.json](project.json) 提供看板可讀的路徑與驗證指令。變更流程後，在已啟用 RepoTrail 的環境執行 `codegraph sync`，核對 `.repotrail/workflow.json` 的來源位置。

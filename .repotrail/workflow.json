@@ -1,0 +1,224 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "af21b2d3d8f4557aff538d2f0ebc01c8a534bc540127dc4ce99be553b1f8636b",
+  "partial": false,
+  "totals": {
+    "modules": 11,
+    "connections": 14,
+    "annotations": 2
+  },
+  "modules": [
+    {
+      "id": ".",
+      "label": "根目錄"
+    },
+    {
+      "id": ".github",
+      "label": ".github"
+    },
+    {
+      "id": "public",
+      "label": "public"
+    },
+    {
+      "id": "scripts",
+      "label": "scripts"
+    },
+    {
+      "id": "src",
+      "label": "src"
+    },
+    {
+      "id": "src/core",
+      "label": "src/core"
+    },
+    {
+      "id": "src/features",
+      "label": "src/features"
+    },
+    {
+      "id": "src/inference",
+      "label": "src/inference"
+    },
+    {
+      "id": "src/ui",
+      "label": "src/ui"
+    },
+    {
+      "id": "src/workers",
+      "label": "src/workers"
+    },
+    {
+      "id": "tests",
+      "label": "tests"
+    }
+  ],
+  "connections": [
+    {
+      "from": "src/features",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 30,
+      "evidence": {
+        "path": "src/features/adjust.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/ui",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 28,
+      "evidence": {
+        "path": "src/ui/App.tsx",
+        "line": 26
+      }
+    },
+    {
+      "from": "src/core",
+      "to": "src/features",
+      "kind": "imports",
+      "count": 18,
+      "evidence": {
+        "path": "src/core/pipeline.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/ui",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 17,
+      "evidence": {
+        "path": "src/ui/App.tsx",
+        "line": 88
+      }
+    },
+    {
+      "from": "src/features",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 12,
+      "evidence": {
+        "path": "src/features/adjust.ts",
+        "line": 18
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 8,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/core",
+      "to": "src/features",
+      "kind": "calls",
+      "count": 5,
+      "evidence": {
+        "path": "src/core/pipeline.ts",
+        "line": 28
+      }
+    },
+    {
+      "from": "src/inference",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "src/inference/mediapipe.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "tests",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "tests/pipeline.spec.ts",
+        "line": 2
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/core",
+      "kind": "calls",
+      "count": 3,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 39
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/ui",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "src/main.tsx",
+        "line": 3
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/inference",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 9
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/ui",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "src/main.tsx",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/inference",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 31
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "src/core",
+      "to": "src/workers",
+      "label": "ImageProcessor 啟動圖片處理 Worker",
+      "kind": "worker",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/core/client.ts",
+        "line": 28
+      }
+    },
+    {
+      "from": "src/workers",
+      "to": "src/core",
+      "label": "Worker 將圖片、設定和分析介面交給 pipeline",
+      "kind": "process",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 43
+      }
+    }
+  ]
+}
