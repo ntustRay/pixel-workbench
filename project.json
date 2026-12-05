@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-app",
+  "entrypoints": [
+    {
+      "path": "src/ui/App.tsx",
+      "purpose": "管理圖片清單、單張處理、批次與結果下載"
+    },
+    {
+      "path": "src/core/client.ts",
+      "purpose": "管理 ImageProcessor 的 Worker 工作與取消"
+    },
+    {
+      "path": "src/workers/image.worker.ts",
+      "purpose": "接收圖片與設定並回報進度、結果或錯誤"
+    },
+    {
+      "path": "src/core/pipeline.ts",
+      "purpose": "選擇工具、套用影像效果並編碼輸出"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "test": "npm test",
+    "build": "npm run build",
+    "e2e": "npm run test:e2e"
+  }
+}
