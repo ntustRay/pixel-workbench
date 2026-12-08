@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -6,6 +6,9 @@ import {
   ChevronRight,
   Download,
   Eraser,
+  ImageDown,
+  PanelsTopLeft,
+  SquareDashed,
   Files,
   RotateCw,
   SlidersHorizontal,
@@ -23,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { FILE_TOOLS, type FileToolId } from "../core/file-tools";
 import { TOOLS } from "../core/catalog";
 import { DEFAULT_SETTINGS } from "../core/types";
 import type { EditSettings, PipelineResult, ToolId } from "../core/types";
@@ -39,7 +43,14 @@ import type { SourceImage } from "../core/files";
 import { Controls } from "./Controls";
 import { createDemo } from "./demo";
 
-const icons: Record<ToolId, LucideIcon> = {
+const FileToolWorkspace = lazy(() =>
+  import("./FileToolWorkspace").then(({ FileToolWorkspace }) => ({ default: FileToolWorkspace })),
+);
+
+const icons: Record<ToolId | FileToolId, LucideIcon> = {
+  redact: SquareDashed,
+  heic: ImageDown,
+  stitch: PanelsTopLeft,
   background: Eraser,
   sticker: Sticker,
   privacy: ScanFace,
@@ -57,6 +68,8 @@ interface Preview {
 }
 
 export function App() {
+  const [fileTool, setFileTool] = useState<FileToolId>();
+  const selectedFileTool = FILE_TOOLS.find(item => item.id === fileTool);
   const [sources, setSources] = useState<SourceImage[]>([]);
   const [selected, setSelected] = useState<string>();
   const [settings, setSettings] = useState<EditSettings>({
@@ -305,6 +318,7 @@ export function App() {
     <div
       className="app-shell"
       onPaste={(event) => {
+        if (fileTool) return;
         const target = event.target;
         if (
           target instanceof HTMLElement &&
@@ -352,16 +366,22 @@ export function App() {
       <div className="workspace">
         <nav className="sidebar" aria-label="圖片工具">
           <div className="sidebar-label">圖片工具</div>
-          {TOOLS.map((item) => {
+          {[...TOOLS, ...FILE_TOOLS].map((item) => {
+            const active = (fileTool ?? settings.tool) === item.id;
             const Icon = icons[item.id];
             return (
               <button
                 key={item.id}
                 aria-label={item.label}
                 title={item.label}
-                aria-pressed={settings.tool === item.id}
-                className={`mc-button tool-button ${settings.tool === item.id ? "active" : ""}`}
-                onClick={() => updateSettings({ tool: item.id })}
+                aria-pressed={active}
+                className={`mc-button tool-button ${active ? "active" : ""}`}
+                onClick={() => {
+                  if ("capabilities" in item) {
+                    setFileTool(undefined);
+                    updateSettings({ tool: item.id });
+                  } else setFileTool(item.id);
+                }}
                 disabled={busy}
               >
                 <Icon size={21} />
@@ -369,7 +389,7 @@ export function App() {
                   {item.label}
                   <small>{item.short}</small>
                 </span>
-                {settings.tool === item.id && <ChevronRight size={15} />}
+                {active && <ChevronRight size={15} />}
               </button>
             );
           })}
@@ -389,10 +409,15 @@ export function App() {
         <main className="main-content">
           <div className="page-heading">
             <div>
-              <h1>瀏覽器圖片工具</h1>
-              <p>{tool.description}</p>
+              <h1>{selectedFileTool?.label ?? "瀏覽器圖片工具"}</h1>
+              <p>{selectedFileTool?.description ?? tool.description}</p>
             </div>
           </div>
+          {selectedFileTool ? (
+            <Suspense fallback={<p role="status">正在開啟工具…</p>}>
+              <FileToolWorkspace key={selectedFileTool.id} tool={selectedFileTool.id} />
+            </Suspense>
+          ) : <>
           <input
             ref={input}
             className="visually-hidden"
@@ -719,6 +744,7 @@ export function App() {
             </span>
             <span>JPG / PNG / WebP</span>
           </div>
+          </>}
         </main>
       </div>
     </div>

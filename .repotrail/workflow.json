@@ -1,10 +1,10 @@
 {
   "schema": "repotrail/workflow-v1",
-  "snapshotId": "af21b2d3d8f4557aff538d2f0ebc01c8a534bc540127dc4ce99be553b1f8636b",
+  "snapshotId": "b76b4c188978bb2ee084adc94ed62d9fa0f07c16bd5351c03a2612b82bee55ed",
   "partial": false,
   "totals": {
     "modules": 11,
-    "connections": 14,
+    "connections": 16,
     "annotations": 2
   },
   "modules": [
@@ -55,10 +55,20 @@
   ],
   "connections": [
     {
+      "from": "src/ui",
+      "to": "src/core",
+      "kind": "imports",
+      "count": 53,
+      "evidence": {
+        "path": "src/ui/App.tsx",
+        "line": 29
+      }
+    },
+    {
       "from": "src/features",
       "to": "src/core",
       "kind": "imports",
-      "count": 30,
+      "count": 44,
       "evidence": {
         "path": "src/features/adjust.ts",
         "line": 1
@@ -67,11 +77,11 @@
     {
       "from": "src/ui",
       "to": "src/core",
-      "kind": "imports",
-      "count": 28,
+      "kind": "calls",
+      "count": 24,
       "evidence": {
         "path": "src/ui/App.tsx",
-        "line": 26
+        "line": 72
       }
     },
     {
@@ -85,20 +95,10 @@
       }
     },
     {
-      "from": "src/ui",
-      "to": "src/core",
-      "kind": "calls",
-      "count": 17,
-      "evidence": {
-        "path": "src/ui/App.tsx",
-        "line": 88
-      }
-    },
-    {
       "from": "src/features",
       "to": "src/core",
       "kind": "calls",
-      "count": 12,
+      "count": 14,
       "evidence": {
         "path": "src/features/adjust.ts",
         "line": 18
@@ -111,7 +111,7 @@
       "count": 8,
       "evidence": {
         "path": "src/workers/image.worker.ts",
-        "line": 1
+        "line": 2
       }
     },
     {
@@ -151,7 +151,7 @@
       "count": 3,
       "evidence": {
         "path": "src/workers/image.worker.ts",
-        "line": 39
+        "line": 45
       }
     },
     {
@@ -166,12 +166,22 @@
     },
     {
       "from": "src/workers",
+      "to": "src/features",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "src/workers",
       "to": "src/inference",
       "kind": "imports",
       "count": 2,
       "evidence": {
         "path": "src/workers/image.worker.ts",
-        "line": 9
+        "line": 10
       }
     },
     {
@@ -186,12 +196,22 @@
     },
     {
       "from": "src/workers",
+      "to": "src/features",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "src/workers/image.worker.ts",
+        "line": 32
+      }
+    },
+    {
+      "from": "src/workers",
       "to": "src/inference",
       "kind": "calls",
       "count": 1,
       "evidence": {
         "path": "src/workers/image.worker.ts",
-        "line": 31
+        "line": 37
       }
     }
   ],
@@ -205,7 +225,7 @@
       "reason": "verified",
       "evidence": {
         "path": "src/core/client.ts",
-        "line": 28
+        "line": 29
       }
     },
     {
@@ -217,7 +237,7 @@
       "reason": "verified",
       "evidence": {
         "path": "src/workers/image.worker.ts",
-        "line": 43
+        "line": 49
       }
     }
   ]

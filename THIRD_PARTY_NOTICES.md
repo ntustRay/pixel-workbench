@@ -15,6 +15,14 @@
 | `fflate`                               | 0.8.3    | MIT                          | Arjun Barrett；[上游授權](https://github.com/101arrowz/fflate/blob/v0.8.3/LICENSE)。                                                                                                                        |
 | `lucide-react`                         | 0.468.0  | ISC；部分來源為 Feather／MIT | Lucide Contributors，及 Cole Bemis 的 Feather 衍生部分；[上游授權與 Feather 說明](https://github.com/lucide-icons/lucide/blob/main/LICENSE)。安裝套件的 LICENSE 保留兩者來源。                              |
 
+### HEIC decoder
+
+The app serves the unmodified `libheif-js@1.23.5` ESM/WASM bundle as a replaceable file under `wasm/heif/`. It is loaded only by the HEIC tool. The installed package's license text is served alongside it at `wasm/heif/LICENSE`.
+
+- [libheif-js corresponding source and build script](https://github.com/catdad-experiments/libheif-js/tree/d8ec4bc3bc5bf8055975577bccbbc7e1d7313c2d)
+- [libheif Emscripten build and source references for v1.23.5](https://github.com/catdad-experiments/libheif-emscripten/releases/tag/v1.23.5)
+- [libheif upstream](https://github.com/strukturag/libheif) and [libde265 upstream](https://github.com/strukturag/libde265)
+
 ## 預訓練模型
 
 | 模型                                    | 授權       | 官方資產與模型卡                                                                                                                                                                                                                                                                                        |
