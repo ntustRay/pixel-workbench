@@ -19,6 +19,14 @@
       "purpose": "選擇工具、套用影像效果並編碼輸出"
     },
     {
+      "path": "src/core/file-tools.ts",
+      "purpose": "檔案工具的固定 ID、輸入型別與檔案類型"
+    },
+    {
+      "path": "src/features/run-file-tool.ts",
+      "purpose": "Worker 端的截圖遮蔽、HEIC 轉檔和長圖拼接入口"
+    },
+    {
       "path": "agents/architecture/README.md",
       "purpose": "專案架構、主要流程與修改入口"
     }

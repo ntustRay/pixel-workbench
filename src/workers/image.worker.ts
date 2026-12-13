@@ -1,15 +1,16 @@
+import { runFileTool } from "../features/run-file-tool";
 import { runPipeline } from "../core/pipeline";
 import type {
   AnalysisProvider,
   FaceBox,
   PortraitMask,
-  ProcessRequest,
+  WorkerRequest,
   WorkerReply,
 } from "../core/types";
 import { createAnalysisProvider } from "../inference/mediapipe";
 
 const scope = self as unknown as {
-  onmessage: (event: MessageEvent<ProcessRequest>) => void;
+  onmessage: (event: MessageEvent<WorkerRequest>) => void;
   postMessage: (message: WorkerReply) => void;
 };
 let provider: AnalysisProvider | undefined;
@@ -22,12 +23,17 @@ let cached: { key: string; portrait?: PortraitMask; faces?: FaceBox[] } = {
 // 按順序執行，避免模型與 Canvas 在同一個 worker 內重入。
 scope.onmessage = (event) => {
   const request = event.data;
-  if (request.type !== "process") return;
   chain = chain.then(async () => {
-    const { id, sourceId, bitmap, settings, assetBase } = request;
+    const { id, assetBase } = request;
     progress = (message) =>
       scope.postMessage({ type: "progress", id, message });
     try {
+      if (request.type === "file-tool") {
+        const result = await runFileTool(request.task, assetBase);
+        scope.postMessage({ type: "result", id, result });
+        return;
+      }
+      const { sourceId, bitmap, settings } = request;
       provider ??= createAnalysisProvider(assetBase, (message) =>
         progress(message),
       );
@@ -50,7 +56,7 @@ scope.onmessage = (event) => {
           error instanceof Error ? error.message : "圖片處理失敗，請重試。",
       });
     } finally {
-      bitmap.close();
+      if (request.type === "process") request.bitmap.close();
     }
   });
 };

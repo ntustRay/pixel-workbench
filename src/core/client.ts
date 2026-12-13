@@ -1,4 +1,5 @@
-import type { EditSettings, PipelineResult, WorkerReply } from "./types";
+import type { EditSettings, PipelineResult, WorkerReply, WorkerRequest } from "./types";
+import type { FileToolTask } from "./file-tools";
 import type { SourceImage } from "./files";
 
 type Pending = {
@@ -77,26 +78,37 @@ export class ImageProcessor {
       bitmap.close();
       throw new DOMException("處理已取消", "AbortError");
     }
-    const id = ++this.nextId;
+    return this.send(worker, {
+      type: "process", id: ++this.nextId, sourceId: source.id, bitmap, settings,
+      assetBase: this.assetBase(),
+    }, progress, [bitmap]);
+  }
+
+  async processFileTool(task: FileToolTask): Promise<PipelineResult> {
+    return this.send(this.ensureWorker(), {
+      type: "file-tool", id: ++this.nextId, task, assetBase: this.assetBase(),
+    }, () => {});
+  }
+
+  private assetBase(): string {
+    return new URL(import.meta.env.BASE_URL, window.location.href).href;
+  }
+
+  private send(worker: Worker, request: WorkerRequest, progress: Pending["progress"], transfer: Transferable[] = []): Promise<PipelineResult> {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(
         () => this.dispose(new Error("處理超過 90 秒，請縮小圖片後重試。")),
         90_000,
       );
-      this.pending.set(id, { resolve, reject, progress, timer });
-      const assetBase = new URL(import.meta.env.BASE_URL, window.location.href)
-        .href;
-      worker.postMessage(
-        {
-          type: "process",
-          id,
-          sourceId: source.id,
-          bitmap,
-          settings,
-          assetBase,
-        },
-        [bitmap],
-      );
+      this.pending.set(request.id, { resolve, reject, progress, timer });
+      try {
+        worker.postMessage(request, transfer);
+      } catch (error) {
+        if (request.type === "process") request.bitmap.close();
+        clearTimeout(timer);
+        this.pending.delete(request.id);
+        reject(error);
+      }
     });
   }
 

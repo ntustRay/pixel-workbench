@@ -1,3 +1,5 @@
+import type { FileToolTask } from "./file-tools";
+
 export type ToolId =
   | "background"
   | "sticker"
@@ -113,6 +115,7 @@ export interface PipelineResult {
   height: number;
   faces: number;
   warnings: string[];
+  overlaps?: number[];
 }
 export interface ToolDefinition {
   id: ToolId;
@@ -135,6 +138,12 @@ export interface ProcessRequest {
   settings: EditSettings;
   assetBase: string;
 }
+export type WorkerRequest = ProcessRequest | {
+  type: "file-tool";
+  id: number;
+  task: FileToolTask;
+  assetBase: string;
+};
 export type WorkerReply =
   | { type: "progress"; id: number; message: string }
   | { type: "result"; id: number; result: PipelineResult }

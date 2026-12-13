@@ -71,20 +71,15 @@ export function downloadBlob(blob: Blob, name: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-// 串流 ZIP，避免一次持有全部輸出圖片的像素或未壓縮副本。
-export async function archiveResults(
-  sources: SourceImage[],
-  settings: EditSettings,
-  process: (source: SourceImage) => Promise<PipelineResult>,
-  onProgress: (current: number, total: number) => void,
+// Stream entries in sequence so only one decoded image needs to be kept in memory.
+export async function zipImages<T>(
+  sources: readonly T[],
+  process: (source: T, index: number) => Promise<{ blob: Blob; name: string }>,
   signal: AbortSignal,
-): Promise<{ blob: Blob; warnings: string[] }> {
+): Promise<Blob> {
   const { Zip, ZipPassThrough } = await import("fflate");
   const chunks: Uint8Array<ArrayBuffer>[] = [];
-  const warnings: string[] = [];
-  let rejectZip: (reason: unknown) => void = () => {};
-  const complete = new Promise<Blob>((resolve, reject) => {
-    rejectZip = reject;
+  return new Promise<Blob>((resolve, reject) => {
     const zip = new Zip((error, data, final) => {
       if (error) {
         reject(error);
@@ -95,30 +90,38 @@ export async function archiveResults(
     });
     void (async () => {
       try {
-        for (let index = 0; index < sources.length; index++) {
+        for (const [index, source] of sources.entries()) {
           signal.throwIfAborted();
-          onProgress(index + 1, sources.length);
-          const result = await process(sources[index]);
+          const { blob, name } = await process(source, index);
           signal.throwIfAborted();
-          const bytes = await result.blob.arrayBuffer();
+          const bytes = await blob.arrayBuffer();
           signal.throwIfAborted();
-          const entry = new ZipPassThrough(
-            outputName(sources[index].file.name, settings, index),
-          );
+          const entry = new ZipPassThrough(name);
           zip.add(entry);
           entry.push(new Uint8Array(bytes), true);
-          warnings.push(
-            ...result.warnings.map(
-              (warning) => `${sources[index].file.name}：${warning}`,
-            ),
-          );
         }
         zip.end();
       } catch (error) {
         zip.terminate();
-        rejectZip(error);
+        reject(error);
       }
     })();
   });
-  return { blob: await complete, warnings };
+}
+
+export async function archiveResults(
+  sources: SourceImage[],
+  settings: EditSettings,
+  process: (source: SourceImage) => Promise<PipelineResult>,
+  onProgress: (current: number, total: number) => void,
+  signal: AbortSignal,
+): Promise<{ blob: Blob; warnings: string[] }> {
+  const warnings: string[] = [];
+  const blob = await zipImages(sources, async (source, index) => {
+    onProgress(index + 1, sources.length);
+    const result = await process(source);
+    warnings.push(...result.warnings.map(warning => `${source.file.name}：${warning}`));
+    return { blob: result.blob, name: outputName(source.file.name, settings, index) };
+  }, signal);
+  return { blob, warnings };
 }

@@ -1421,3 +1421,49 @@ input[type="range"] {
   .tool-button span { font-size: 11px; }
   .page-heading p { font-size: 13px; }
 }
+
+.file-tool-workspace {
+  display: grid;
+  gap: 16px;
+  max-width: 960px;
+  min-width: 0;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.file-tool-picker, .file-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.file-tool-picker {
+  position: relative;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.file-tool-picker p, .file-tool-hint { color: var(--muted); font-size: .88rem; }
+.file-tool-hint:empty { display: none; }
+.file-tool-license { justify-self: start; text-decoration: underline; text-underline-offset: 3px; }
+.file-tool-workspace .mc-button { min-height: 44px; }
+.file-tool-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.file-tool-list li { border: 1px solid var(--line); padding: 6px 9px; border-radius: 8px; }
+.file-tool-row { display: flex; align-items: center; gap: 6px; }
+.file-tool-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.file-tool-row .icon-button { flex: none; width: 44px; }
+.stitch-thumbnail { width: 34px; height: 45px; object-fit: contain; }
+.overlap-field, .quality-field { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.overlap-field input { max-width: 110px; }
+.quality-field input { width: min(240px, 55%); }
+.file-tool-workspace .error-banner { white-space: pre-line; }
+.file-tool-result { max-height: 620px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; text-align: center; }
+.file-tool-result img { max-width: 100%; height: auto; }
+.redaction-stage { display: grid; justify-items: center; min-width: 0; }
+.redaction-image { display: inline-block; position: relative; max-width: 100%; cursor: crosshair; touch-action: none; }
+.redaction-image img { display: block; max-width: 100%; max-height: 560px; user-select: none; }
+.redaction-box { position: absolute; pointer-events: none; background: #000; outline: 1px solid #fff; }
+.redaction-coordinates { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 8px; padding-block: 8px; }
+.redaction-coordinates label { display: grid; gap: 3px; }
+.redaction-coordinates input { width: 100%; }

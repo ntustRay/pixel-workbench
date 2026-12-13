@@ -92,6 +92,13 @@ try {
       join(wasmTarget, `${name}.wasm`),
     );
   }
+  // Keep the published decoder module separate so it can be replaced independently.
+  const heifRoot = join(root, "node_modules", "libheif-js", "libheif-wasm");
+  const heifTarget = join(wasmTarget, "heif");
+  await mkdir(heifTarget, { recursive: true });
+  for (const file of ["libheif-bundle.mjs", "LICENSE"]) {
+    await copyFile(join(heifRoot, file), join(heifTarget, file));
+  }
   await Promise.all(models.map(prepareModel));
   const summary = await Promise.all(
     models.map(async (model) => ({
