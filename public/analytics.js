@@ -1,7 +1,7 @@
 (() => {
   const measurementId = "G-3SM7GCPP48";
   const consent = document.createElement("script");
-  consent.src = "/mr-consent-0.1.3.js";
+  consent.src = "/mr-consent-0.1.5.js";
   consent.onload = () => window.MRConsent.mountSite("pixel-workbench", measurementId, startAnalytics);
   document.head.appendChild(consent);
 
